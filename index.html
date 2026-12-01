@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Você foi escalado para o time do Murilo!</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="Você foi escalado para o time do Murilo!">
+<meta property="og:description" content="Aniversário de 2 anos — 04 de janeiro, 19h. Toque para confirmar presença.">
+<meta property="og:image" content="https://contatobrunajennyfer-netizen.github.io/convite-murilo/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://contatobrunajennyfer-netizen.github.io/convite-murilo/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Aniversário de 2 anos do Murilo — 04 de janeiro, 19h, Rua Ceará, 535, Centro, Eusébio.">
+<style>
+/* VOICE: festa infantil, alegre e limpa — a arte da Bruna manda em tudo
+   IDEA: o próprio convite impresso, sozinho na tela
+   PICTURE: a arte original em tela cheia, a bola balançando na rede
+   COLOUR and TYPE: branco da arte, verde-folha #4E7A34 só no botão de voltar
+   LAYOUT: um objeto centralizado; presentes abrem por cima ao tocar */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#1b2416);--green:#4E7A34}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%}
+body{background:var(--bg);font:16px/1.5 system-ui,sans-serif;overflow-x:clip;display:flex;align-items:center;justify-content:center;min-height:100vh;min-height:100dvh}
+.card{position:relative;width:min(100vw,calc(100dvh * 941 / 1672),560px);aspect-ratio:941/1672;background:#fff;overflow:hidden;box-shadow:0 8px 40px rgba(0,0,0,.12)}
+@supports not (height:100dvh){.card{width:min(100vw,calc(100vh * 941 / 1672),560px)}}
+.card img{display:block;width:100%;height:100%;user-select:none;-webkit-user-drag:none}
+.net{position:absolute;right:0;top:0;width:48.72%;height:28.86%;pointer-events:none;background:url(convite.jpg) right top/205.26% 346.5% no-repeat;transform-origin:100% 0;animation:gol 3.2s ease-in-out infinite;-webkit-mask-image:radial-gradient(ellipse 60% 62% at 62% 44%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 60% 62% at 62% 44%,#000 62%,transparent 100%)}
+@keyframes gol{0%{transform:scale(1) rotate(0)}8%{transform:scale(1.09) rotate(-3deg)}18%{transform:scale(1.02) rotate(1deg)}28%{transform:scale(1.05) rotate(-1deg)}40%,100%{transform:scale(1) rotate(0)}}
+.hot{position:absolute;top:71.2%;height:12.6%;border-radius:24px;display:block;border:0;padding:0;margin:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:rgba(78,122,52,.18)}
+.hot:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.zap{left:9%;width:25.5%}.map{left:37.2%;width:25.5%}.gift{left:64.8%;width:26.6%}
+.pop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,.55);z-index:5}
+.pop.open{display:flex;animation:in .25s ease-out}
+@keyframes in{from{opacity:0}to{opacity:1}}
+.back{position:absolute;left:3%;top:1.8%;width:44px;height:44px;border:0;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.back:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.net,.pop.open{animation:none}}
+</style>
+</head>
+<body>
+<main class="card">
+  <img src="convite.jpg" alt="Você foi escalado para o time do Murilo, 2 anos. Vamos comemorar juntos! 04 de janeiro, 19h, Rua Ceará, 535, Centro, Eusébio." width="941" height="1672">
+  <div class="net" aria-hidden="true"></div>
+  <a class="hot zap" id="zap" href="https://wa.me/5585998408003?text=Oi%21%20Confirmo%20minha%20presen%C3%A7a%20no%20anivers%C3%A1rio%20de%202%20anos%20do%20Murilo%21" target="_blank" rel="noopener" aria-label="Confirmar presença pelo WhatsApp: (85) 99840-8003"></a>
+  <a class="hot map" id="map" href="https://www.google.com/maps/search/?api=1&amp;query=Rua%20Cear%C3%A1%2C%20535%2C%20Centro%2C%20Eus%C3%A9bio%20-%20CE" target="_blank" rel="noopener" aria-label="Ver localização da festa no mapa"></a>
+  <button class="hot gift" id="gift" type="button" aria-label="Ver sugestões de presentes"></button>
+</main>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true" aria-label="Sugestões de presentes">
+  <div class="card">
+    <img src="presentes.jpg" alt="Sugestões de presentes do Murilo, 2 anos: roupas tamanho 2 anos, calçados tamanhos 23 e 24, brinquedos. O nosso maior presente será a sua presença!" width="941" height="1671">
+    <button class="back" id="back" type="button" aria-label="Voltar para o convite">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+    </button>
+  </div>
+</div>
+
+<script>
+{
+  const pop = document.getElementById('pop');
+  const gift = document.getElementById('gift');
+  const back = document.getElementById('back');
+  const open = () => { pop.classList.add('open'); back.focus(); };
+  const close = () => { pop.classList.remove('open'); gift.focus(); };
+  gift.addEventListener('click', open);
+  back.addEventListener('click', close);
+  pop.addEventListener('click', (e) => { if (e.target === pop) close(); });
+  pop.addEventListener('keydown', (e) => { if (e.key === 'Escape') close(); });
+}
+</script>
+</body>
+</html>
